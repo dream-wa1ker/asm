@@ -13,6 +13,8 @@
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
           nasm
+          nasmfmt
+          asm-lsp
           binutils
           gcc
           gnumake
@@ -25,6 +27,7 @@
         ];
 
         shellHook = ''
+          export NVIM_DEV_LANGUAGE=asm
           if [[ $- == *i* ]]; then
             exec ${pkgs.fish}/bin/fish
           fi
